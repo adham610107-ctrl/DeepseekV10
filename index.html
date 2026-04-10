@@ -2,38 +2,34 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRO EXAM · Akademik Platforma</title>
-    
-    <!-- PWA & Icons -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0A0A0A">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0A84FF" id="theme-color-meta">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PRO EXAM v10 — Akademik Platforma</title>
+
+    <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="logo.png">
-    
-    <!-- Premium Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap)" rel="stylesheet">
+    <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js)"></script>
+    <script src="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="light-mode" id="main-body" oncontextmenu="return false;">
 
-<!-- AUTH SCREEN -->
+<!-- ============================================================
+     SCREEN 1: AUTH
+============================================================ -->
 <div id="auth-screen" class="screen active">
     <div class="hero-overlay">
-        <div class="hero-card glass-card slide-up">
+        <div class="hero-card glass-effect slide-up">
             <img src="logo.png" alt="Logo" class="main-logo" onerror="this.style.display='none'">
             <div class="hero-badge badge-warning">✦ Yopiq Premium Tizim</div>
-            <h1 class="main-title">Akademik Kirish</h1>
-            <p class="hero-subtitle">Intellektual salohiyatingizni oching</p>
-            
+            <h1 class="main-title">Tizimga Kirish</h1>
+            <p class="hero-subtitle">Akademik salohiyatingizni aniqlang</p>
+
             <div class="login-form">
                 <div class="input-group">
                     <span class="input-icon">◎</span>
@@ -45,23 +41,23 @@
                 </div>
                 <div class="input-group">
                     <span class="input-icon">◆</span>
-                    <input type="text" id="auth-keygen" class="premium-input" placeholder="Litsenziya Kaliti (Keygen)" autocomplete="off">
+                    <input type="text" id="auth-keygen" class="premium-input" placeholder="Keygen — Litsenziya kaliti" autocomplete="off">
                 </div>
                 <button class="btn-primary pulse" id="btn-auth" onclick="authenticateUser()">Kirish · Tasdiqlash</button>
-                <p id="auth-error" class="text-error hidden auth-error-msg"></p>
+                <p id="auth-error" class="auth-error-msg hidden"></p>
             </div>
 
             <div class="rules-box payment-box">
                 <p class="rules-title">⚠ Xavfsizlik Qoidalari</p>
-                <p class="rules-text">• Keygen faqat <b>1 ta qurilma</b> uchun amal qiladi.<br>• Test vaqtida oyna tark etilsa yoki nusxalansa, sessiya avtomatik yakunlanadi.</p>
+                <p class="rules-text">• Keygen <b>faqat 1 ta qurilma</b> uchun faol.<br>• Boshqa oynaga o'tish yoki nusxalash test sessiyasini avtomatik yakunlaydi.</p>
                 <hr class="rules-hr">
-                <p class="rules-text" style="text-align:center;"><b>🔑 Keygen narxi: 25 000 so'm</b><br>To'lov chekini adminga yuboring.</p>
-                <div class="card-copy" onclick="copyCard()" title="Nusxalash">
+                <p class="rules-text" style="text-align:center;"><b>🔑 Keygen narxi: 25 000 so'm</b><br>To'lovni amalga oshiring va kvitansiyani adminga yuboring.</p>
+                <div class="card-copy" onclick="copyCard('card-num')" title="Nusxalash">
                     Humo: <b id="card-num">9860350141282409</b> <span class="copy-icon">⊕</span>
                 </div>
                 <div class="tg-row">
-                    <span>Chek yuborish</span>
-                    <a href="https://t.me/atamuratovs" target="_blank" class="tg-link">
+                    <span>Kvitansiya yuborish</span>
+                    <a href="[t.me](https://t.me/atamuratovs)" target="_blank" class="tg-link">
                         <img src="tg.png" alt="Telegram" onerror="this.style.display='none'">
                         <span>Telegram</span>
                     </a>
@@ -72,64 +68,85 @@
     </div>
 </div>
 
-<!-- WELCOME SCREEN -->
+<!-- ============================================================
+     SCREEN 2: WELCOME
+============================================================ -->
 <div id="welcome-screen" class="screen hidden">
     <div class="hero-overlay">
-        <div class="hero-card glass-card slide-up">
+        <div class="hero-card glass-effect slide-up">
             <img src="logo.png" alt="Logo" class="main-logo" onerror="this.style.display='none'">
             <div class="hero-badge badge-primary">✦ Akademik Platforma</div>
-            <h1 class="main-title">Xush Kelibsiz</h1>
-            <p class="hero-subtitle">Bilimlar saroyiga qadam qo'ying. Tizim zaif nuqtalaringizni chuqur tahlil qiladi.</p>
+            <h1 class="main-title">Xush Kelibsiz!</h1>
+            <p class="hero-subtitle">Intellektual tayyorgarlikning yangi bosqichi.</p>
             <div class="rules-box welcome-rules">
-                <div class="rule-item">🔥 <b>Davomiylik:</b> Har kuni faol bo'ling va olovingizni saqlang.</div>
-                <div class="rule-item">✦ <b>Rentgen Tahlil:</b> Har bir fan bo'yicha aniq diagnostika.</div>
-                <div class="rule-item">🏆 <b>Premium Sertifikat:</b> 90%+ natijaga erishing va sertifikat oling.</div>
+                <div class="rule-item">🔥 <b>Davomiylik (Streak):</b> Har kuni faol bo'ling!</div>
+                <div class="rule-item">✦ <b>Rentgen tahlili:</b> Natijalar chuqur tahlil qilinadi.</div>
+                <div class="rule-item">🏆 <b>Sertifikat:</b> 90%+ ball to'plang va sertifikat oling!</div>
             </div>
             <div class="login-form">
                 <div class="input-group">
                     <span class="input-icon">✦</span>
-                    <input type="text" id="student-name" class="premium-input" placeholder="Ism Familiyangiz..." readonly>
+                    <input type="text" id="student-name" class="premium-input" placeholder="Ism Familiyangiz..." autocomplete="off" readonly>
                 </div>
                 <button class="btn-primary pulse" onclick="handleLogin()">Sessiyani Boshlash 🚀</button>
             </div>
             <div class="social-links">
-                <a href="https://t.me/atamuratovs" target="_blank" class="social-btn"><img src="tg.png" alt="TG"></a>
-                <a href="https://www.instagram.com/strovln" target="_blank" class="social-btn"><img src="insta.png" alt="IG"></a>
+                <a href="[t.me](https://t.me/atamuratovs)" target="_blank" class="social-btn">
+                    <img src="tg.png" alt="TG" onerror="this.style.display='none'">
+                </a>
+                <a href="[instagram.com](https://www.instagram.com/strovln)" target="_blank" class="social-btn">
+                    <img src="insta.png" alt="IG" onerror="this.style.display='none'">
+                </a>
             </div>
         </div>
         <footer class="app-footer-welcome">© 2026 Adham's Development</footer>
     </div>
 </div>
 
-<!-- GLOBAL NAVIGATION (Notch-aware) -->
+<!-- ============================================================
+     GLOBAL NAV
+============================================================ -->
 <nav class="global-nav hidden" id="global-nav">
     <div class="logo-area" onclick="logout()" title="Chiqish">
         <img src="logo.png" alt="Logo" class="nav-logo-mini" onerror="this.style.display='none'">
         <span class="logo-text">PRO EXAM <span class="version-badge">v10</span></span>
     </div>
     <div class="nav-right">
+        <!-- Install Button -->
         <button id="install-app-btn" class="install-btn hidden" title="Ilovani o'rnatish">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
             O'rnatish
         </button>
 
-        <!-- Comfort Eye Toggle (SVG) -->
-        <button class="comfort-eye-btn" id="comfortEyeToggle" onclick="toggleComfortEye()" title="Comfort Eye">
-            <svg id="eye-closed-icon" class="eye-svg active-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                <line x1="1" y1="1" x2="23" y2="23"></line>
+        <!-- Comfort Eye Toggle -->
+        <button class="comfort-eye-btn" id="comfortEyeToggle" onclick="toggleComfortEye()" title="Ko'z qo'riqlash rejimi">
+            <svg id="eye-open-icon" class="eye-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
             </svg>
-            <svg id="eye-open-icon" class="eye-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
+            <svg id="eye-closed-icon" class="eye-svg eye-svg-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
             </svg>
         </button>
 
-        <div class="streak-box" title="Davomiylik">🔥 <span id="streak-count">0</span></div>
+        <!-- Streak -->
+        <div class="streak-box" title="Davomiylik">
+            🔥 <span id="streak-count">0</span>
+        </div>
+
+        <!-- Exit Test Button -->
         <button id="exit-test-btn" class="exit-mini hidden" onclick="confirmExit()">✕ Tark etish</button>
+
+        <!-- Timer -->
         <div id="exam-timer" class="timer-badge hidden">00:00</div>
-        
-        <!-- Theme Switch (Slider) -->
+
+        <!-- Theme Toggle -->
         <label class="theme-switch" title="Kun/Tun">
             <input type="checkbox" id="theme-slider" onchange="toggleTheme()">
             <span class="slider round"></span>
@@ -137,31 +154,35 @@
     </div>
 </nav>
 
-<!-- DASHBOARD SCREEN -->
+<!-- ============================================================
+     SCREEN 3: DASHBOARD
+============================================================ -->
 <div id="dashboard-screen" class="screen hidden">
     <div class="container main-content">
         <header class="dash-header slide-up">
             <div class="greeting-block">
                 <p class="greeting-sub" id="greeting-text">Xayrli kun</p>
-                <h2 class="greeting-name"><span id="display-name" class="text-gradient">Talaba</span></h2>
-                <p class="last-login-text" id="last-login-display"></p>
+                <h2 class="greeting-name">
+                    <span id="display-name" class="text-gradient">Talaba</span>
+                </h2>
             </div>
             <div class="stats-row">
-                <div class="stat-card stat-learned">
+                <div class="stat-card">
                     <span class="stat-label">O'zlashtirilgan</span>
                     <b id="learned-count" class="stat-value text-success">0</b>
                     <span class="stat-max" id="max-learned-total">/ 0</span>
                 </div>
-                <div class="stat-card stat-errors">
+                <div class="stat-card">
                     <span class="stat-label">Xatolar</span>
                     <b id="error-count" class="stat-value text-error">0</b>
                 </div>
-                <div class="stat-card stat-streak">
+                <div class="stat-card">
                     <span class="stat-label">Davomiylik</span>
                     <b class="stat-value text-warning" id="streak-dash">0</b>
                     <span class="stat-max">kun</span>
                 </div>
             </div>
+
             <!-- Progress Trading Chart -->
             <div class="progress-chart-wrap">
                 <div class="progress-chart-header">
@@ -180,28 +201,28 @@
             </div>
         </header>
 
+        <!-- Category Grid -->
         <div class="category-grid slide-up">
-            <button class="cat-btn cat-music" onclick="openLevels('musiqa_nazariyasi', 'Musiqa nazariyasi')">
+            <button class="cat-btn cat-music" onclick="openLevels('musiqa_nazariyasi','Musiqa nazariyasi')">
                 <span class="cat-icon">🎼</span>
                 <span class="cat-name">Musiqa nazariyasi</span>
                 <span class="cat-progress" id="prog-musiqa_nazariyasi">0%</span>
             </button>
-            <button class="cat-btn cat-cholgu" onclick="openLevels('cholgu_ijrochiligi', 'Cholg\'u ijrochiligi')">
+            <button class="cat-btn cat-cholgu" onclick="openLevels('cholgu_ijrochiligi','Cholg\'u ijrochiligi')">
                 <span class="cat-icon">🎻</span>
                 <span class="cat-name">Cholg'u ijrochiligi</span>
                 <span class="cat-progress" id="prog-cholgu_ijrochiligi">0%</span>
             </button>
-            <button class="cat-btn cat-vokal" onclick="openLevels('vokal_ijrochiligi', 'Vokal ijrochiligi')">
+            <button class="cat-btn cat-vokal" onclick="openLevels('vokal_ijrochiligi','Vokal ijrochiligi')">
                 <span class="cat-icon">🎤</span>
                 <span class="cat-name">Vokal ijrochiligi</span>
                 <span class="cat-progress" id="prog-vokal_ijrochiligi">0%</span>
             </button>
-            <button class="cat-btn cat-metodika" onclick="openLevels('metodika_repertuar', 'Metodika')">
+            <button class="cat-btn cat-metodika" onclick="openLevels('metodika_repertuar','Metodika')">
                 <span class="cat-icon">📚</span>
                 <span class="cat-name">Metodika</span>
                 <span class="cat-progress" id="prog-metodika_repertuar">0%</span>
             </button>
-            
             <button class="cat-btn btn-special" onclick="prepareTest('mix_800')">
                 <span class="cat-icon">🎲</span>
                 <span class="cat-name">Aralash (Smart Mix)</span>
@@ -223,11 +244,11 @@
         <!-- Rentgen Dashboard -->
         <div class="rentgen-dashboard-wrap" id="rentgen-dashboard-wrap" style="display:none;">
             <div class="rentgen-dash-header">
-                <h3>Rentgen Tahlili</h3>
+                <h3 class="rentgen-dash-title">Rentgen Tahlili</h3>
                 <div class="rentgen-filter">
-                    <button class="rentgen-tab active" onclick="setRentgenView('all', this)">Hammasi</button>
-                    <button class="rentgen-tab" onclick="setRentgenView('errors', this)">Xatolar</button>
-                    <button class="rentgen-tab" onclick="setRentgenView('learned', this)">O'zlashtirilgan</button>
+                    <button class="rentgen-tab active" onclick="setRentgenView('all',this)">Hammasi</button>
+                    <button class="rentgen-tab" onclick="setRentgenView('errors',this)">Xatolar</button>
+                    <button class="rentgen-tab" onclick="setRentgenView('learned',this)">O'zlashtirilgan</button>
                 </div>
             </div>
             <div id="rentgen-dashboard-bars"></div>
@@ -236,8 +257,12 @@
     <footer class="app-footer">© 2026 Adham's Development · Barcha huquqlar himoyalangan</footer>
 </div>
 
-<!-- MODALS: Level, Chapters, Setup -->
-<div id="modal-level" class="modal-overlay" onclick="closeModal(event, 'modal-level')">
+<!-- ============================================================
+     MODALS
+============================================================ -->
+
+<!-- Level Modal -->
+<div id="modal-level" class="modal-overlay" onclick="closeModal(event,'modal-level')">
     <div class="modal-content">
         <h2 id="modal-subject-title" class="modal-title">Fan</h2>
         <div class="level-grid" id="level-grid-box"></div>
@@ -245,7 +270,8 @@
     </div>
 </div>
 
-<div id="modal-chapters" class="modal-overlay" onclick="closeModal(event, 'modal-chapters')">
+<!-- Chapters Modal -->
+<div id="modal-chapters" class="modal-overlay" onclick="closeModal(event,'modal-chapters')">
     <div class="modal-content">
         <h2 class="modal-title">Barcha Boblar</h2>
         <p class="modal-sub">Dinamik test bazasi</p>
@@ -253,22 +279,23 @@
     </div>
 </div>
 
-<div id="setup-screen" class="modal-overlay" onclick="closeModal(event, 'setup-screen')">
+<!-- Setup Modal -->
+<div id="setup-screen" class="modal-overlay" onclick="closeModal(event,'setup-screen')">
     <div class="modal-content">
         <h2 class="modal-title">⚙ Parametrlarni Sozlash</h2>
         <div class="setup-group">
             <label class="setup-label">Qiyinlik darajasi (Vaqt):</label>
             <div class="segmented-control difficulty-control">
-                <button class="seg-btn diff-easy active" onclick="setDifficulty('easy', this)">Standart</button>
-                <button class="seg-btn diff-medium" onclick="setDifficulty('medium', this)">O'rtacha</button>
-                <button class="seg-btn diff-hard" onclick="setDifficulty('hard', this)">Akademik</button>
+                <button class="seg-btn diff-easy active" onclick="setDifficulty('easy',this)">Standart</button>
+                <button class="seg-btn diff-medium" onclick="setDifficulty('medium',this)">O'rtacha</button>
+                <button class="seg-btn diff-hard" onclick="setDifficulty('hard',this)">Akademik</button>
             </div>
         </div>
         <div class="setup-group">
             <label class="setup-label">Savollar joylashuvi:</label>
             <div class="segmented-control order-control flex-col">
-                <button class="seg-btn order-opt order-random active" onclick="setOrder('random', this)">🎲 Aqlli aralashtirish</button>
-                <button class="seg-btn order-opt order-seq" onclick="setOrder('seq', this)">⬇ Ketma-ketlik</button>
+                <button class="seg-btn order-opt order-random active" onclick="setOrder('random',this)">🎲 Aqlli aralashtirish</button>
+                <button class="seg-btn order-opt order-seq" onclick="setOrder('seq',this)">⬇ Ketma-ketlik</button>
             </div>
         </div>
         <div class="setup-actions">
@@ -284,18 +311,18 @@
         <h2 class="modal-title">Chuqur Tahlil Natijasi</h2>
         <div class="donut" id="result-donut"><span id="result-percent">0%</span></div>
         <p class="res-msg" id="result-msg">Xabar</p>
-        
+
         <div id="rentgen-container" class="rentgen-container">
             <h4 class="rentgen-title">Fanlar bo'yicha Rentgen Tahlili</h4>
             <div class="rentgen-filter-result">
-                <button class="rentgen-tab active" onclick="setResultRentgenView('all', this)">Hammasi</button>
-                <button class="rentgen-tab" onclick="setResultRentgenView('errors', this)">Xatolar</button>
-                <button class="rentgen-tab" onclick="setResultRentgenView('learned', this)">To'g'ri</button>
+                <button class="rentgen-tab active" onclick="setResultRentgenView('all',this)">Hammasi</button>
+                <button class="rentgen-tab" onclick="setResultRentgenView('errors',this)">Xatolar</button>
+                <button class="rentgen-tab" onclick="setResultRentgenView('learned',this)">To'g'ri</button>
             </div>
             <div id="rentgen-bars"></div>
             <div class="trading-chart-wrap">
                 <canvas id="tradingChart" class="trading-canvas"></canvas>
-                <div class="chart-legend" style="margin-top:8px;">
+                <div class="chart-legend" style="margin-top:6px;">
                     <span class="legend-item legend-correct">● To'g'ri javoblar</span>
                     <span class="legend-item legend-error">● Xatolar</span>
                 </div>
@@ -313,18 +340,18 @@
         <div class="donate-icon">☕</div>
         <h2 class="modal-title">Muallifdan Samimiy Murojaat</h2>
         <p class="donate-text">Ushbu platforma talabalar yakuniy imtihonlarga qiynalmasdan tayyorlanishi uchun yuzlab soatlik uyqusiz tunlar va qora mehnat evaziga yaratildi. Agar platforma sizga foyda keltirgan bo'lsa va dasturchini qo'shimcha qo'llab-quvvatlashni xohlasangiz, bitta qahva puli bilan minnatdorchilik bildirishingiz mumkin!</p>
-        <div class="card-copy" onclick="copyCard()" title="Nusxalash">
+        <div class="card-copy" onclick="copyCard('card-num-donate')" title="Nusxalash">
             Humo: <b id="card-num-donate">9860350141282409</b> <span class="copy-icon">⊕</span>
         </div>
-        <a href="https://t.me/atamuratovs" target="_blank" class="tg-donate-link">Adminga yozish (Telegram) ↗</a>
-        <button class="btn-primary" id="donate-thanks-btn" onclick="closeDonateWithThanks()">Rahmat! ✓</button>
+        <a href="[t.me](https://t.me/atamuratovs)" target="_blank" class="tg-donate-link">Adminga yozish (Telegram) ↗</a>
+        <button class="btn-gold donate-confirm-btn" onclick="closeDonateModal()">Rahmat! ✓</button>
     </div>
 </div>
 
 <!-- Certificate Modal -->
-<div id="modal-cert" class="modal-overlay cert-z-index">
+<div id="modal-cert" class="modal-overlay cert-overlay">
     <div class="modal-content cert-wrapper">
-        <div id="printable-cert" class="css-cert-container mobile-cert-adjust">
+        <div id="printable-cert" class="css-cert-container">
             <div class="css-cert-border">
                 <div class="css-cert-ornament tl"></div>
                 <div class="css-cert-ornament tr"></div>
@@ -337,32 +364,39 @@
                         </div>
                         <div class="cert-header-text">
                             <p class="cert-platform">PRO EXAM Akademik Platformasi</p>
-                            <h1 class="css-cert-title">SERTIFIKAT</h1>
+                            <h1 class="css-cert-title">MUVAFFAQIYAT SERTIFIKATI</h1>
                         </div>
                         <div class="css-cert-seal">PREMIUM</div>
                     </div>
-                    
                     <div class="cert-divider-gold"></div>
-                    
                     <p class="css-cert-body-top">Ushbu Sertifikat</p>
                     <h2 class="css-cert-name" id="cert-student-name"></h2>
                     <p class="css-cert-body-bottom">ga intellektual sinovda yuqori darajadagi bilim va mahoratini namoyon etganligi uchun taqdim etiladi.</p>
-                    
                     <div class="css-cert-stats">
-                        <div class="cert-stat-item"><span class="cert-stat-label">Rejim</span><b class="cert-stat-val" id="cert-mode-name">—</b></div>
+                        <div class="cert-stat-item">
+                            <span class="cert-stat-label">Rejim</span>
+                            <b class="cert-stat-val" id="cert-mode-name">—</b>
+                        </div>
                         <div class="cert-stat-divider"></div>
-                        <div class="cert-stat-item"><span class="cert-stat-label">Natija</span><b class="cert-stat-val text-gold" id="cert-score">100%</b></div>
+                        <div class="cert-stat-item">
+                            <span class="cert-stat-label">Natija</span>
+                            <b class="cert-stat-val text-gold" id="cert-score">100%</b>
+                        </div>
                         <div class="cert-stat-divider"></div>
-                        <div class="cert-stat-item"><span class="cert-stat-label">O'zlashtirish</span><b class="cert-stat-val" id="cert-global-stats">0/785</b></div>
+                        <div class="cert-stat-item">
+                            <span class="cert-stat-label">O'zlashtirish</span>
+                            <b class="cert-stat-val" id="cert-global-stats">0/0</b>
+                        </div>
                         <div class="cert-stat-divider"></div>
-                        <div class="cert-stat-item"><span class="cert-stat-label">Sana</span><b class="cert-stat-val" id="cert-date">—</b></div>
+                        <div class="cert-stat-item">
+                            <span class="cert-stat-label">Sana</span>
+                            <b class="cert-stat-val" id="cert-date">—</b>
+                        </div>
                     </div>
-
                     <div class="cert-subject-bars" id="cert-subject-bars"></div>
-                    
                     <div class="cert-bottom-row">
                         <div class="css-cert-sign">
-                            <img src="imzo.png" alt="Imzo" class="css-cert-imzo-img gold-signature" onerror="this.style.display='none'">
+                            <img src="imzo.png" alt="Imzo" class="css-cert-imzo-img" onerror="this.style.display='none'">
                             <hr class="css-cert-hr">
                             <span class="cert-sign-label">Platforma Yaratuvchisi · A. Atamuratov</span>
                         </div>
@@ -370,18 +404,33 @@
                 </div>
             </div>
         </div>
-        
         <div class="cert-modal-actions no-print">
             <button class="btn-gold" onclick="downloadCertificate()">⬇ Yuklab olish (PNG)</button>
-            <button class="btn-secondary" onclick="goHome()">Chiqish</button>
+            <button class="btn-secondary" onclick="closeModalDirect('modal-cert')">Chiqish</button>
         </div>
     </div>
 </div>
 
-<!-- TEST SCREEN -->
+<!-- Restart Confirm Modal -->
+<div id="modal-restart" class="modal-overlay">
+    <div class="modal-content text-center">
+        <h3 class="modal-title">Qayta boshlashni xohlaysizmi?</h3>
+        <p style="color:var(--text-sec);margin-bottom:20px;">Joriy progress saqlanib qoladi.</p>
+        <div class="setup-actions">
+            <button class="btn-cancel" onclick="closeModalDirect('modal-restart')">Yo'q</button>
+            <button class="btn-start-test" onclick="doRestart()">Ha, Qayta boshlash</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: TEST
+============================================================ -->
 <div id="test-screen" class="screen hidden">
-    <div class="progress-bar-container"><div id="progress-fill"></div></div>
-    
+    <div class="progress-bar-container">
+        <div id="progress-fill"></div>
+    </div>
+
     <div id="combo-badge" class="combo-badge hidden">COMBO x3 🔥</div>
     <div id="hacker-badge" class="hacker-badge hidden">HACKER DARAJASI 💻</div>
     <div id="boss-fight-warning" class="boss-warning hidden">⚠ BOSS FIGHT · OXIRGI 5 TA ⚠</div>
@@ -392,30 +441,16 @@
             <div class="map-title only-pc">Savollar Navigatsiyasi</div>
             <div id="indicator-map" class="mini-map"></div>
         </div>
-
         <div class="question-container">
             <div id="question-list-wrapper" class="q-list-wrapper">
                 <div id="all-questions-area"></div>
                 <div class="scroll-pad"></div>
             </div>
-            
             <div class="nav-controls">
                 <button class="nav-btn" onclick="move(-1)">← Oldingi</button>
                 <button id="finish-btn" class="finish-btn hidden" onclick="finishExam()">Sessiyani Yakunlash ✔</button>
                 <button class="nav-btn" onclick="move(1)">Keyingi →</button>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- Restart Confirm Modal -->
-<div id="modal-restart" class="modal-overlay">
-    <div class="modal-content text-center">
-        <h3 class="modal-title">Qayta boshlashni xohlaysizmi?</h3>
-        <p style="color:var(--text-sec); margin-bottom:20px;">Joriy test natijalaringiz saqlanib qoladi.</p>
-        <div class="setup-actions">
-            <button class="btn-cancel" onclick="closeModalDirect('modal-restart')">Yo'q</button>
-            <button class="btn-start-test" onclick="doRestart()">Ha, Qayta boshlash</button>
         </div>
     </div>
 </div>
